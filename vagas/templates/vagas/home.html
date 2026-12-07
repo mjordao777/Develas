@@ -1,205 +1,201 @@
-{% extends "vagas/base.html" %} 
+from datetime import date 
 
  
 
-{% block titulo %}DevElas | Vagas de tecnologia para mulheres{% endblock %} 
+from django.db import models 
 
  
 
-{% block conteudo %} 
+ 
 
-  <section class="bg-white border-bottom"> 
+class Area(models.Model): 
 
-    <div class="container py-5"> 
-
-      <h1 class="display-4 fw-bold text-develas">DevElas</h1> 
-
-      <p class="lead">Vagas de tecnologia feitas para mulheres.</p> 
-
-      <p class="text-muted">{{ total }} vagas abertas agora no mural.</p> 
-
-      <div class="d-flex flex-wrap gap-2"> 
-
-        <a class="btn btn-develas btn-lg" href="{% url 'mural' %}">Ver vagas</a> 
-
-        <a class="btn btn-borda btn-lg" href="{% url 'sobre' %}">Conheça o Coletivo</a> 
-
-      </div> 
-
-    </div> 
-
-  </section> 
+    """Uma área de atuação, como Back-end, Dados ou UX.""" 
 
  
 
-  <section class="container py-5"> 
-
-    <h2 class="h4 mb-4 text-center text-md-start">Por que a DevElas?</h2> 
-
-    <div class="row g-4"> 
-
-      <div class="col-md-4"> 
-
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
-
-          <div class="card-body"> 
-
-            <h3 class="h5 text-develas">Vagas reunidas</h3> 
-
-            <p class="card-text"> 
-
-              Nada de vaga perdida no meio das mensagens: tudo num mural só. 
-
-            </p> 
-
-          </div> 
-
-        </div> 
-
-      </div> 
-
-      <div class="col-md-4"> 
-
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
-
-          <div class="card-body"> 
-
-            <h3 class="h5 text-develas">Filtro na hora</h3> 
-
-            <p class="card-text"> 
-
-              Área, nível e modalidade: combine os filtros e ache a sua vaga. 
-
-            </p> 
-
-          </div> 
-
-        </div> 
-
-      </div> 
-
-      <div class="col-md-4"> 
-
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
-
-          <div class="card-body"> 
-
-            <h3 class="h5 text-develas">Feita por mulheres</h3> 
-
-            <p class="card-text"> 
-
-              Uma plataforma criada por quem também está entrando na tecnologia. 
-
-            </p> 
-
-          </div> 
-
-        </div> 
-
-      </div> 
-
-    </div> 
-
-  </section> 
+    nome = models.CharField(max_length=60) 
 
  
 
-  {% if destaques %} 
+    class Meta: 
 
-    <section class="container pb-5"> 
+        verbose_name = "área" 
 
-      <h2 class="h4 mb-4 text-center text-md-start">Fecham em breve</h2> 
+        verbose_name_plural = "áreas" 
 
-      <div class="row row-cols-1 row-cols-md-3 g-4"> 
-
-        {% for vaga in destaques %} 
-
-          <div class="col"> 
-
-            {% include "vagas/partials/card_vaga.html" %} 
-
-          </div> 
-
-        {% endfor %} 
-
-      </div> 
-
-    </section> 
-
-  {% endif %} 
-
-{% endblock %} 
+        ordering = ["nome"] 
 
  
 
-  <section class="container py-5"> 
+    def __str__(self): 
 
-    <h2 class="h4 mb-4 text-center text-md-start">Por que a DevElas?</h2> 
+        return self.nome 
 
-    <div class="row g-4"> 
+ 
 
-      <div class="col-md-4"> 
+ 
 
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+class Empresa(models.Model): 
 
-          <div class="card-body"> 
+    """Uma empresa parceira, que anuncia vagas na DevElas.""" 
 
-            <h3 class="h5 text-develas">Vagas reunidas</h3> 
+ 
 
-            <p class="card-text"> 
+    nome = models.CharField(max_length=100) 
 
-              Nada de vaga perdida no meio das mensagens: tudo num mural só. 
+    site = models.URLField(blank=True) 
 
-            </p> 
+ 
 
-          </div> 
+    class Meta: 
 
-        </div> 
+        ordering = ["nome"] 
 
-      </div> 
+ 
 
-      <div class="col-md-4"> 
+    def __str__(self): 
 
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+        return self.nome 
 
-          <div class="card-body"> 
+ 
 
-            <h3 class="h5 text-develas">Filtro na hora</h3> 
+ 
 
-            <p class="card-text"> 
+class Vaga(models.Model): 
 
-              Remoto, híbrido ou presencial: escolha com um clique. 
+    """Uma vaga do mural: cada objeto desta classe vira uma linha no banco.""" 
 
-            </p> 
+ 
 
-          </div> 
+    NIVEIS = [ 
 
-        </div> 
+        ("Estágio", "Estágio"), 
 
-      </div> 
+        ("Júnior", "Júnior"), 
 
-      <div class="col-md-4"> 
+        ("Pleno", "Pleno"), 
 
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+    ] 
 
-          <div class="card-body"> 
+    MODALIDADES = [ 
 
-            <h3 class="h5 text-develas">Feita por mulheres</h3> 
+        ("Remoto", "Remoto"), 
 
-            <p class="card-text"> 
+        ("Híbrido", "Híbrido"), 
 
-              Uma plataforma criada por quem também está entrando na tecnologia. 
+        ("Presencial", "Presencial"), 
 
-            </p> 
+    ] 
 
-          </div> 
+ 
 
-        </div> 
+    titulo = models.CharField("título", max_length=100) 
 
-      </div> 
+    empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE) 
 
-    </div> 
+    area = models.ForeignKey(Area, verbose_name="área", on_delete=models.PROTECT) 
 
-  </section> 
+    cidade = models.CharField(max_length=60) 
 
-{% endblock %} 
+    nivel = models.CharField("nível", max_length=20, choices=NIVEIS) 
+
+    modalidade = models.CharField(max_length=20, choices=MODALIDADES) 
+
+    skills = models.CharField(max_length=200, help_text="Separadas por vírgula") 
+
+    descricao = models.TextField("descrição", blank=True) 
+
+    prazo = models.DateField() 
+
+ 
+
+    class Meta: 
+
+        ordering = ["prazo"] 
+
+ 
+
+    def __str__(self): 
+
+        return f"{self.titulo} ({self.empresa})" 
+
+ 
+
+    def lista_de_skills(self): 
+
+        """Devolve as skills como lista: "Python, Git" vira ["Python", "Git"].""" 
+
+        lista = [] 
+
+        for skill in self.skills.split(","): 
+
+            if skill.strip(): 
+
+                lista.append(skill.strip()) 
+
+        return lista 
+
+ 
+
+    def esta_aberta(self): 
+
+        """Devolve True se a vaga ainda aceita candidaturas.""" 
+
+        return self.prazo >= date.today() 
+
+ 
+
+ 
+
+class Mentora(models.Model): 
+
+    """Uma mentora do Coletivo, que ajuda quem está começando na área.""" 
+
+ 
+
+    nome = models.CharField(max_length=100) 
+
+    area = models.ForeignKey(Area, verbose_name="área", on_delete=models.PROTECT) 
+
+    cargo = models.CharField(max_length=100) 
+
+    empresa = models.CharField(max_length=100, blank=True) 
+
+    anos_de_experiencia = models.PositiveIntegerField("anos de experiência") 
+
+    bio = models.TextField() 
+
+    linkedin = models.URLField("LinkedIn", blank=True) 
+
+    disponivel = models.BooleanField("disponível para mentorar", default=True) 
+
+ 
+
+    class Meta: 
+
+        ordering = ["nome"] 
+
+ 
+
+    def __str__(self): 
+
+        return self.nome 
+
+ 
+
+    def selo(self): 
+
+        """Devolve um selo de acordo com os anos de experiência.""" 
+
+        if self.anos_de_experiencia >= 10: 
+
+            return "Veterana" 
+
+        elif self.anos_de_experiencia >= 5: 
+
+            return "Experiente" 
+
+        else: 
+
+            return "Em ascensão" 
