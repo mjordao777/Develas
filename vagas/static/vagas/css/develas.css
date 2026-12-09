@@ -1,73 +1,66 @@
-/* Cores e estilos da DevElas: tudo num lugar só */ 
+/* Cores e estilos da DevElas: tudo num lugar só */
 
- 
+:root {
+  --cor-principal: #6C3FC5;
+  --cor-destaque: #F07A4E;
+}
 
-:root { 
+.bg-develas, .badge-develas { background-color: var(--cor-principal); }
+.text-develas { color: var(--cor-principal); }
+.borda-destaque { border-top: 4px solid var(--cor-destaque) !important; }
 
-  --cor-principal: #6C3FC5; 
+.navbar .nav-link { color: rgba(255, 255, 255, 0.85); }
+.navbar .nav-link.active { font-weight: 600; }
+.logo-develas { width: 32px; height: 32px; }
 
-  --cor-destaque: #F07A4E; 
+.btn-develas, .btn-develas:hover, .btn-develas:disabled,
+.btn-borda:hover, .btn-borda.active {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+  color: #fff;
+}
+.btn-develas:hover { filter: brightness(0.85); }
+.btn-borda {
+  color: var(--cor-principal);
+  border-color: var(--cor-principal);
+}
 
-} 
+/* Telas bem pequenas: logo e menu centralizados */
+@media (max-width: 300px) {
+  .navbar .container { justify-content: center; }
+}
 
- 
+.numero-destaque {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
 
-.bg-develas, .badge-develas { background-color: var(--cor-principal); } 
 
-.text-develas { color: var(--cor-principal); } 
 
-.borda-destaque { border-top: 4px solid var(--cor-destaque) !important; } 
 
- 
+/* Aula 13: a bolinha com as iniciais da mentora */ 
 
-.navbar .nav-link { color: rgba(255, 255, 255, 0.85); } 
+.avatar-mentora { 
 
-.navbar .nav-link.active { font-weight: 600; } 
+  width: 3.2rem; 
 
-.logo-develas { width: 32px; height: 32px; } 
+  height: 3.2rem; 
 
- 
+  border-radius: 50%; 
 
-.btn-develas, .btn-develas:hover, .btn-develas:disabled, 
-
-.btn-borda:hover, .btn-borda.active { 
-
-  background-color: var(--cor-principal); 
-
-  border-color: var(--cor-principal); 
+  background-color: var(--cor-destaque); 
 
   color: #fff; 
 
-} 
-
-.btn-develas:hover { filter: brightness(0.85); } 
-
-.btn-borda { 
-
-  color: var(--cor-principal); 
-
-  border-color: var(--cor-principal); 
-
-} 
-
- 
-
-/* Telas bem pequenas: logo e menu centralizados */ 
-
-@media (max-width: 300px) { 
-
-  .navbar .container { justify-content: center; } 
-
-} 
-
- 
-
-.numero-destaque { 
-
-  font-size: 2.5rem; 
-
   font-weight: 700; 
 
-  color: var(--cor-destaque); 
+  display: flex; 
+
+  align-items: center; 
+
+  justify-content: center; 
+
+  flex-shrink: 0; 
 
 } 
