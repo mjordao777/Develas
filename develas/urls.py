@@ -1,3 +1,7 @@
+from django.conf import settings 
+
+from django.conf.urls.static import static 
+
 from django.contrib import admin 
 
 from django.contrib.auth import views as auth_views 
@@ -37,3 +41,7 @@ urlpatterns = [
     path("equipe/", views.equipe, name="equipe"), 
 
 ] 
+
+ # Com o DEBUG ligado, o próprio Django entrega as fotos enviadas. 
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) 

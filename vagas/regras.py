@@ -2,7 +2,8 @@
 
 from datetime import date 
 
- 
+
+from django.core.exceptions import ValidationError 
 
  
 
@@ -17,10 +18,6 @@ def minusculas(skills):
         resultado.append(skill.lower()) 
 
     return resultado 
-
- 
-
- 
 
 def compatibilidade(skills_da_vaga, minhas_skills): 
 
@@ -54,9 +51,6 @@ def compatibilidade(skills_da_vaga, minhas_skills):
 
     return acertos * 100 // len(skills_da_vaga) 
 
- 
-
- 
 
 def skills_que_faltam(skills_da_vaga, minhas_skills): 
 
@@ -84,9 +78,7 @@ def skills_que_faltam(skills_da_vaga, minhas_skills):
 
  
 
- 
-
-def vaga_aberta(vaga, hoje=None): 
+ def vaga_aberta(vaga, hoje=None): 
 
     """Devolve True se a vaga ainda aceita candidaturas, e False se já encerrou. 
 
@@ -104,5 +96,19 @@ def vaga_aberta(vaga, hoje=None):
 
     return vaga["prazo"] >= hoje 
 
+ def validar_tamanho_da_foto(foto): 
 
+    """Recusa fotos com mais de 2 MB, para o site continuar leve. 
+
+ 
+
+    O Django chama esta função sozinho, antes de salvar a foto. 
+
+    """ 
+
+    limite = 2 * 1024 * 1024  # 2 MB, contados em bytes 
+
+    if foto.size > limite: 
+
+        raise ValidationError("A foto pode ter no máximo 2 MB.") 
     
