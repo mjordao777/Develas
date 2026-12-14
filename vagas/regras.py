@@ -78,7 +78,7 @@ def skills_que_faltam(skills_da_vaga, minhas_skills):
 
  
 
- def vaga_aberta(vaga, hoje=None): 
+def vaga_aberta(vaga, hoje=None): 
 
     """Devolve True se a vaga ainda aceita candidaturas, e False se já encerrou. 
 
@@ -96,7 +96,7 @@ def skills_que_faltam(skills_da_vaga, minhas_skills):
 
     return vaga["prazo"] >= hoje 
 
- def validar_tamanho_da_foto(foto): 
+def validar_tamanho_da_foto(foto): 
 
     """Recusa fotos com mais de 2 MB, para o site continuar leve. 
 
